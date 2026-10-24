@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+wheels/
+*.egg-info
+
+# Distribution & binaries (uploaded to GitHub Releases / downloaded locally)
+dist/
+lib/*
+!lib/README.md
+
+# Virtual environments
+.venv/
+
+# Build/setup artifacts (keep docs/MACOS_BUILD.md)
+docs/WINDOWS_BUILD.md
+docs/LINUX_BUILD.md
+installer.iss
+Sukoon.spec
+Sukoon-source.zip
+
+# Application temp/output
+output/
+*.log

@@ -1,0 +1,13 @@
+[project]
+name = "sukoon"
+version = "0.1.0"
+description = "Sukoon - Clean audio for noisy lectures, podcasts, and videos"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0.0",
+    "pyinstaller>=6.22.3",
+    "pyside6-addons>=6.12.1",
+    "scipy>=1.14.0",
+    "soundfile>=0.13.0",
+]
