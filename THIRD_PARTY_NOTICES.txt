@@ -1,0 +1,36 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+Sukoon bundles or depends on the following open-source components:
+
+1. DeepFilterNet (deep-filter CLI 0.5.6 & embedded model weights)
+   - Source: https://github.com/Rikorose/DeepFilterNet
+   - License: Dual-licensed under MIT OR Apache-2.0 (both code and pretrained weights)
+
+2. FFmpeg (bundled static executable)
+   - Source: https://ffmpeg.org/
+   - License: GPL-2.0 / GPL-3.0+ (when built with --enable-gpl, e.g., libx264/libx265)
+     or LGPL-2.1+ (when built without GPL components).
+   - Codec Patent Notice: H.264 and AAC technologies may be subject to third-party
+     patents depending on jurisdiction and commercial distribution.
+
+3. PySide6-Addons / PySide6-Essentials / shiboken6 (6.12.1)
+   - Source: https://doc.qt.io/qtforpython-6/
+   - License: LGPL-3.0-only (or GPL-2.0-only / GPL-3.0-only)
+
+4. SoundFile (0.14.0) & bundled libsndfile
+   - SoundFile Python wrapper: BSD-3-Clause
+   - libsndfile: LGPL-2.1
+
+5. SciPy (1.18.1)
+   - SciPy: BSD-3-Clause
+   - Bundled OpenBLAS/LAPACK: BSD-3-Clause
+   - Bundled libquadmath: LGPL-2.1-or-later
+
+6. NumPy (2.5.4)
+   - License: BSD-3-Clause / MIT / 0BSD
+
+7. PyInstaller (6.22.3)
+   - License: GPLv2-or-later with Bootloader Exception
+
+8. UI Icons
+   - Lucide-derived SVG icons: ISC License (https://lucide.dev/)
