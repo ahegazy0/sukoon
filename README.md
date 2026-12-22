@@ -63,3 +63,11 @@ uv run python src/ui/main.py
 ```
 
 For macOS packaging instructions, see [docs/MACOS_BUILD.md](docs/MACOS_BUILD.md).
+
+---
+
+## Support
+
+Sukoon is completely free and open source. If it saved you time, you can support the project here:
+
+[![Support via PayPal](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee%20(PayPal)-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ahegazy0)
