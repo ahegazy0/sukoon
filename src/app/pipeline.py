@@ -236,6 +236,34 @@ def _friendly(exc: Exception) -> str:
     return "Something went wrong while processing this file."
 
 
+_AUDIO_CODEC_ARGS: dict[str, list[str]] = {
+    ".mp3": ["-c:a", "libmp3lame", "-q:a", "2"],
+    ".m4a": ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"],
+    ".aac": ["-c:a", "aac", "-b:a", "192k"],
+    ".flac": ["-c:a", "flac"],
+    ".ogg": ["-c:a", "libvorbis", "-q:a", "5"],
+}
+
+
+def _save_audio_output(
+    produced: Path,
+    dest: Path,
+    threads: int | None = None,
+    cancel_event: threading.Event | None = None,
+) -> None:
+    ext = dest.suffix.lower()
+    codec_args = _AUDIO_CODEC_ARGS.get(ext)
+    if codec_args is None:
+        shutil.copy2(produced, dest)
+        return
+
+    cmd = [get_ffmpeg_path(), "-y"]
+    if threads:
+        cmd += ["-threads", str(threads)]
+    cmd += ["-i", str(produced), *codec_args, str(dest)]
+    run_cancellable(cmd, cancel_event=cancel_event)
+
+
 def process_file(
     src: Path,
     attenuation: int,
@@ -262,7 +290,7 @@ def process_file(
                 src, attenuation, work, on_stage,
                 cancel_event=cancel_event, threads=threads, on_progress=on_progress, highpass_hz=highpass_hz,
             )
-            suffix = ".wav"
+            suffix = src.suffix.lower()
         else:
             produced = _process_video(
                 src, attenuation, work, on_stage,
@@ -274,7 +302,10 @@ def process_file(
         out_dir = Path(output_dir) if output_dir else src.parent
         out_dir.mkdir(parents=True, exist_ok=True)
         dest = unique_output_path(out_dir, src.stem, suffix)
-        shutil.copy2(produced, dest)
+        if kind is MediaKind.AUDIO:
+            _save_audio_output(produced, dest, threads=threads, cancel_event=cancel_event)
+        else:
+            shutil.copy2(produced, dest)
         if not dest.is_file() or dest.stat().st_size == 0:
             raise ProcessingError("The output file was not created. Please try again.")
     except ProcessingCancelled:
