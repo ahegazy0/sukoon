@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samples &amp; Results - Sukoon</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/brand.svg" alt="Sukoon logo" />
+        <span data-i18n="brand_name">Sukoon</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="samples.html" class="active" data-i18n="nav_samples">Samples &amp; Results</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button id="lang-toggle" class="btn btn-icon" type="button" data-i18n="lang_btn">مصري</button>
+        <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener" class="btn" data-i18n="nav_star">GitHub ★</a>
+        <a href="index.html#download" class="btn btn-primary" data-i18n="nav_download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="samples_title">Samples &amp; App Screenshots</h2>
+          <p data-i18n="samples_sub">Listen to real Before vs. After results processed by Sukoon and explore the interface.</p>
+        </div>
+
+        <h3 style="margin-bottom: 16px;" data-i18n="ab_section_title">Before &amp; After Video Samples</h3>
+        <div class="grid-2">
+          <article class="card" data-ab-card>
+            <div class="card-head">
+              <h3 data-i18n="s1_title">Arabic Speech (25 dB)</h3>
+              <span class="badge badge-accent">Balanced</span>
+            </div>
+            <p data-i18n="s1_desc">Noisy Arabic voice recording cleaned with Sukoon while keeping natural vocal tone.</p>
+            <div class="ab-switch">
+              <button class="ab-btn" type="button" data-ab-mode="orig" data-i18n="ab_orig">Original</button>
+              <button class="ab-btn active" type="button" data-ab-mode="clean" data-i18n="ab_clean">Cleaned</button>
+            </div>
+            <div class="sample-player">
+              <video controls preload="metadata" src="assets/samples/arabic-cleaned.mp4" data-orig="assets/samples/arabic-original.mp4" data-clean="assets/samples/arabic-cleaned.mp4"></video>
+            </div>
+          </article>
+
+          <article class="card" data-ab-card>
+            <div class="card-head">
+              <h3 data-i18n="s2_title">English Speech (25 dB)</h3>
+              <span class="badge badge-accent">Balanced</span>
+            </div>
+            <p data-i18n="s2_desc">Background noise removed from English speech with zero robotic artifacts.</p>
+            <div class="ab-switch">
+              <button class="ab-btn" type="button" data-ab-mode="orig" data-i18n="ab_orig">Original</button>
+              <button class="ab-btn active" type="button" data-ab-mode="clean" data-i18n="ab_clean">Cleaned</button>
+            </div>
+            <div class="sample-player">
+              <video controls preload="metadata" src="assets/samples/english-cleaned.mp4" data-orig="assets/samples/english-original.mp4" data-clean="assets/samples/english-cleaned.mp4"></video>
+            </div>
+          </article>
+
+          <article class="card" data-ab-card>
+            <div class="card-head">
+              <h3 data-i18n="s3_title">Night Traffic Noise (45 dB)</h3>
+              <span class="badge badge-accent">Strong</span>
+            </div>
+            <p data-i18n="s3_desc">Heavy outdoor car &amp; street noise suppressed at 45 dB while preserving speech clarity.</p>
+            <div class="ab-switch">
+              <button class="ab-btn" type="button" data-ab-mode="orig" data-i18n="ab_orig">Original</button>
+              <button class="ab-btn active" type="button" data-ab-mode="clean" data-i18n="ab_clean">Cleaned</button>
+            </div>
+            <div class="sample-player">
+              <video controls preload="metadata" src="assets/samples/traffic-cleaned.mp4" data-orig="assets/samples/traffic-original.mp4" data-clean="assets/samples/traffic-cleaned.mp4"></video>
+            </div>
+          </article>
+
+          <article class="card" data-ab-card>
+            <div class="card-head">
+              <h3 data-i18n="s4_title">Lecture Recording (25 dB)</h3>
+              <span class="badge badge-accent">Balanced</span>
+            </div>
+            <p data-i18n="s4_desc">Technical lecture cleaned and remuxed with lossless video stream copy.</p>
+            <div class="ab-switch">
+              <button class="ab-btn" type="button" data-ab-mode="orig" data-i18n="ab_orig">Original</button>
+              <button class="ab-btn active" type="button" data-ab-mode="clean" data-i18n="ab_clean">Cleaned</button>
+            </div>
+            <div class="sample-player">
+              <video controls preload="metadata" src="assets/samples/lecture-cleaned.mp4" data-orig="assets/samples/lecture-original.mp4" data-clean="assets/samples/lecture-cleaned.mp4"></video>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gallery_title">Interface Screenshots</h2>
+        </div>
+
+        <div class="grid-2">
+          <figure class="showcase-frame">
+            <img src="assets/images/sukoon_en_dark_mockup.png" alt="Home Dark Mode (EN)" />
+            <figcaption class="showcase-caption" data-i18n="g1_tag">Home - Dark Mode (EN)</figcaption>
+          </figure>
+          <figure class="showcase-frame">
+            <img src="assets/images/sukoon_ar_dark_mockup.png" alt="Arabic RTL Layout" />
+            <figcaption class="showcase-caption" data-i18n="g3_tag">Arabic RTL Layout</figcaption>
+          </figure>
+          <figure class="showcase-frame">
+            <img src="assets/images/sukoon_en_light_mockup.png" alt="Light Theme" />
+            <figcaption class="showcase-caption" data-i18n="g4_tag">Light Theme</figcaption>
+          </figure>
+          <figure class="showcase-frame">
+            <img src="assets/images/sukoon_ar_about_mockup.png" alt="About Page (AR)" />
+            <figcaption class="showcase-caption" data-i18n="g2_tag">About Page (Arabic RTL)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Sukoon · Open Source (GPL-3.0) · Built by Abdulrahman Hegazy</span>
+      <div class="footer-links">
+        <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://paypal.me/ahegazy0" target="_blank" rel="noopener" data-i18n="footer_support">Support (PayPal)</a>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
