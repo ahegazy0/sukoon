@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sukoon - Free Offline AI Audio & Video Noise Reduction</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/brand.svg" alt="Sukoon logo" />
+        <span data-i18n="brand_name">Sukoon</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+        <a href="samples.html" data-i18n="nav_samples">Samples &amp; Results</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button id="lang-toggle" class="btn btn-icon" type="button" data-i18n="lang_btn">مصري</button>
+        <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener" class="btn" data-i18n="nav_star">GitHub ★</a>
+        <a href="#download" class="btn btn-primary" data-i18n="nav_download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eyebrow">100% Free &amp; Offline Desktop App</div>
+          <h1 data-i18n="hero_title">Clean noisy audio and video in seconds.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            Sukoon removes fan hum, traffic, and background noise from lectures, podcasts, and videos right on your computer - no internet, no accounts, and no GPU needed.
+          </p>
+          <div class="hero-cta">
+            <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Setup-1.0.0-x64.exe" class="btn btn-primary" data-i18n="hero_dl_win">Download for Windows</a>
+            <a href="#download" class="btn" data-i18n="hero_dl_all">All Platforms</a>
+            <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener" class="btn">
+              <span>★</span>
+              <span data-i18n="hero_star">Star on GitHub</span>
+            </a>
+          </div>
+          <div class="arrow-hint">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4 C 12 18, 22 18, 30 14"/>
+              <path d="M25 9 L31 14 L25 19"/>
+            </svg>
+            <span data-i18n="arrow_dl_hint">Free installer · No setup hassle</span>
+          </div>
+          <div class="stats-row">
+            <span class="stat-pill"><span data-i18n="stat_downloads">Downloads:</span> <strong id="gh-downloads">--</strong></span>
+            <span class="stat-pill"><span data-i18n="stat_stars">GitHub Stars:</span> <strong id="gh-stars">--</strong></span>
+          </div>
+          <p class="hero-meta" style="margin-top: 10px;" data-i18n="hero_meta">v1.0.0 · CPU-only · Windows, Linux &amp; macOS (source)</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="showcase-frame">
+            <img src="assets/images/sukoon_hero_showcase.png" alt="Sukoon Desktop App" />
+          </div>
+          <div class="ar-blessing">
+            <div class="ar-blessing-q" data-i18n="ar_blessing_q">هل صليت على النبي اليوم؟</div>
+            <div class="ar-blessing-a" data-i18n="ar_blessing_a">اللهم صلِّ وسلم وبارك على نبينا محمد ﷺ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dl_title">Download Sukoon</h2>
+          <p data-i18n="dl_sub">Pick your operating system. Everything needed to run is bundled inside - no Python or FFmpeg install required.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="win_title">Windows x64</h3>
+              <span class="badge badge-accent" data-i18n="win_badge">Installer (.exe)</span>
+            </div>
+            <p data-i18n="win_desc">Ready-to-use Windows installer with Start Menu shortcut and uninstaller.</p>
+            <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Setup-1.0.0-x64.exe" class="btn btn-primary" data-i18n="win_btn">Download Sukoon-Setup.exe</a>
+            <ul class="steps-list">
+              <li><span class="step-num">1.</span><span data-i18n="win_step1">Download and run Sukoon-Setup-1.0.0-x64.exe</span></li>
+              <li><span class="step-num">2.</span><span data-i18n="win_step2">Follow the quick installer wizard (no admin required)</span></li>
+              <li><span class="step-num">3.</span><span data-i18n="win_step3">Open Sukoon and drop your audio or video files</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="linux_title">Linux x64</h3>
+              <span class="badge badge-accent" data-i18n="linux_badge">Portable (.tar.gz)</span>
+            </div>
+            <p data-i18n="linux_desc">Self-contained archive with bundled DeepFilterNet and static FFmpeg.</p>
+            <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Linux-x64.tar.gz" class="btn btn-primary" data-i18n="linux_btn">Download Sukoon-Linux-x64.tar.gz</a>
+            <pre class="code-block">tar -xzf Sukoon-Linux-x64.tar.gz
+./Sukoon/Sukoon</pre>
+            <ul class="steps-list">
+              <li><span class="step-num">1.</span><span data-i18n="linux_step1">Extract the downloaded archive</span></li>
+              <li><span class="step-num">2.</span><span data-i18n="linux_step2">Run ./Sukoon/Sukoon from terminal or file manager</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="mac_title">macOS</h3>
+              <span class="badge" data-i18n="mac_badge">Build from Source</span>
+            </div>
+            <p data-i18n="mac_desc">Apple Silicon (arm64) and Intel builds can be packaged directly from the macOS guide.</p>
+            <a href="https://github.com/ahegazy0/sukoon/blob/master/docs/MACOS_BUILD.md" target="_blank" rel="noopener" class="btn" data-i18n="mac_btn">View macOS Build Guide</a>
+            <ul class="steps-list">
+              <li><span class="step-num">1.</span><span data-i18n="mac_step1">Follow docs/MACOS_BUILD.md on your Mac</span></li>
+              <li><span class="step-num">2.</span><span data-i18n="mac_step2">Bundle lib/mac-arm64 or lib/mac-x64 binaries</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="how_title">How It Works</h2>
+          <p data-i18n="how_sub">Simple workflow by default, with optional settings when you need more control.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-i18n="how_1_title">1. Drop Your Files</h3>
+            <p data-i18n="how_1_desc">Add audio or video files (MP3, WAV, MP4, MKV, MOV) into the queue and reorder them anytime.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="how_2_title">2. Choose Strength</h3>
+            <p data-i18n="how_2_desc">Pick Gentle, Balanced, or Strong (or fine-tune 0-100 dB) and click Start Processing.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="how_3_title">3. Compare &amp; Save</h3>
+            <p data-i18n="how_3_desc">Listen to Original vs. Cleaned side by side, then open your cleaned file immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="feat_title">Built for Real Everyday Use</h2>
+          <p data-i18n="feat_sub">Designed to be reliable on normal laptops without overwhelming you with studio knobs.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3 data-i18n="f1_title">DeepFilterNet 0.5.6</h3><p data-i18n="f1_desc">AI speech enhancement running locally on CPU with delay compensation so audio stays in sync.</p></div>
+          <div class="card"><h3 data-i18n="f2_title">70 Hz High-Pass Filter</h3><p data-i18n="f2_desc">Cuts low-end AC rumble and mic handling noise before AI processing (configurable in Settings).</p></div>
+          <div class="card"><h3 data-i18n="f3_title">Long-File Chunking</h3><p data-i18n="f3_desc">Streams multi-hour lectures in overlapping chunks with smooth crossfading and low RAM usage.</p></div>
+          <div class="card"><h3 data-i18n="f4_title">Lossless Video Remux</h3><p data-i18n="f4_desc">Copies the original video stream without re-encoding so video quality stays 100% intact.</p></div>
+          <div class="card"><h3 data-i18n="f5_title">Bilingual &amp; Themed</h3><p data-i18n="f5_desc">Full English (LTR) and Arabic (RTL) support with Graphite Dark and Light themes.</p></div>
+          <div class="card"><h3 data-i18n="f6_title">100% Offline Privacy</h3><p data-i18n="f6_desc">Your recordings never leave your device. No telemetry, no uploads, no limits.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="rev_title">Reviews &amp; Ratings</h2>
+          <p data-i18n="rev_sub">Tried Sukoon? Leave a star rating and review (posted via GitHub Issues with zero tracking).</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="rev_write_title">Write a Review</h3>
+            <form id="review-form" class="review-form">
+              <div>
+                <div class="sample-note" style="margin-bottom: 4px;" data-i18n="rev_rating_label">Your Rating</div>
+                <div id="star-picker" class="star-picker">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                </div>
+              </div>
+              <input id="rev-name" class="input" type="text" data-i18n-ph="rev_name_ph" placeholder="Your name (optional)" />
+              <textarea id="rev-msg" class="textarea" data-i18n-ph="rev_msg_ph" placeholder="Share how Sukoon worked on your audio or video..." required></textarea>
+              <button type="submit" class="btn btn-primary" data-i18n="rev_submit">Submit Review on GitHub</button>
+            </form>
+          </article>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <h3 data-i18n="rev_list_title">Community Reviews</h3>
+            <div id="reviews-list" style="display: flex; flex-direction: column; gap: 12px;">
+              <article class="card">
+                <p data-i18n="rev_empty">No reviews yet - be the first to rate Sukoon!</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container support-strip">
+        <div>
+          <h2 data-i18n="support_strip_title">Like Sukoon? Support the Project</h2>
+          <p data-i18n="support_strip_desc">A GitHub star helps more people find Sukoon, and PayPal support helps keep it free for everyone.</p>
+        </div>
+        <div class="support-actions">
+          <svg class="drawn-arrow" width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18 C 14 4, 26 4, 38 14"/>
+            <path d="M32 16 L39 15 L36 8"/>
+          </svg>
+          <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener" class="btn">
+            <span>★</span>
+            <span data-i18n="hero_star">Star on GitHub</span>
+          </a>
+          <a href="https://paypal.me/ahegazy0" target="_blank" rel="noopener" class="btn btn-paypal">
+            <svg class="paypal-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .76-.648h6.45c2.99 0 5.05 1.38 4.62 4.49-.35 2.55-2.06 4.18-4.88 4.18H9.42l-1.15 7.22a.64.64 0 0 1-.63.54h-.564zm11.24-12.16c-.45 3.16-2.55 4.91-5.86 4.91h-2.16l-.94 5.95a.58.58 0 0 1-.57.49H6.29l-.17 1.07a.55.55 0 0 0 .54.64h3.58a.68.68 0 0 0 .67-.57l.87-5.49h1.8c3.13 0 5.36-1.48 5.94-5.11.27-1.69-.06-2.93-.93-3.65-.08.58-.16 1.17-.27 1.76z"/></svg>
+            <span data-i18n="support_btn">Buy Me a Coffee (PayPal)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Sukoon · Open Source (GPL-3.0) · Built by Abdulrahman Hegazy</span>
+      <div class="footer-links">
+        <a href="https://github.com/ahegazy0/sukoon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://paypal.me/ahegazy0" target="_blank" rel="noopener" data-i18n="footer_support">Support (PayPal)</a>
+        <a href="samples.html" data-i18n="nav_samples">Samples &amp; Results</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
