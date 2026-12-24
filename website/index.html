@@ -101,15 +101,18 @@
           <article class="card">
             <div class="card-head">
               <h3 data-i18n="linux_title">Linux x64</h3>
-              <span class="badge badge-accent" data-i18n="linux_badge">Portable (.tar.gz)</span>
+              <span class="badge badge-accent" data-i18n="linux_badge">AppImage / .tar.gz</span>
             </div>
-            <p data-i18n="linux_desc">Self-contained archive with bundled DeepFilterNet and static FFmpeg.</p>
-            <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Linux-x64.tar.gz" class="btn btn-primary" data-i18n="linux_btn">Download Sukoon-Linux-x64.tar.gz</a>
-            <pre class="code-block">tar -xzf Sukoon-Linux-x64.tar.gz
-./Sukoon/Sukoon</pre>
+            <p data-i18n="linux_desc">Single-file AppImage or portable .tar.gz with bundled DeepFilterNet and static FFmpeg.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+              <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-x86_64.AppImage" class="btn btn-primary" data-i18n="linux_appimage_btn">Download AppImage</a>
+              <a href="https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Linux-x64.tar.gz" class="btn" data-i18n="linux_btn">Download .tar.gz</a>
+            </div>
+            <pre class="code-block">chmod +x Sukoon-x86_64.AppImage
+./Sukoon-x86_64.AppImage</pre>
             <ul class="steps-list">
-              <li><span class="step-num">1.</span><span data-i18n="linux_step1">Extract the downloaded archive</span></li>
-              <li><span class="step-num">2.</span><span data-i18n="linux_step2">Run ./Sukoon/Sukoon from terminal or file manager</span></li>
+              <li><span class="step-num">1.</span><span data-i18n="linux_step1">Download the AppImage (or extract the .tar.gz)</span></li>
+              <li><span class="step-num">2.</span><span data-i18n="linux_step2">Allow executing as a program and double-click or run in terminal</span></li>
             </ul>
           </article>
 
