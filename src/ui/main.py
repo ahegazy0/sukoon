@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from PySide6.QtCore import QSettings, QSize, Qt, QUrl
+from PySide6.QtCore import QSettings, QSize, Qt, QTimer, QUrl
 from PySide6.QtGui import QColor, QDesktopServices, QDragEnterEvent, QDropEvent, QIcon, QPalette
 from PySide6.QtMultimedia import QAudioOutput, QMediaDevices, QMediaPlayer
 from PySide6.QtWidgets import (
@@ -36,6 +36,7 @@ for _p in (str(_root_dir), str(_src_dir)):
         sys.path.insert(0, _p)
 
 try:
+    from src.app import APP_VERSION
     from src.app.binaries import get_base_dir, subprocess_kwargs
     from src.app.media_queue import (
         AUDIO_EXTS,
@@ -46,6 +47,7 @@ try:
         QueueItem,
     )
     from src.app.pipeline import Stage, check_environment, setup_logging
+    from src.app.updater import UpdateResult
     from src.ui.i18n import tr
     from src.ui.styles import PALETTES, STYLESHEET, build_stylesheet
     from src.ui.widgets import (
@@ -55,8 +57,9 @@ try:
         WaveformWidget,
         rounded_pixmap,
     )
-    from src.ui.worker import BatchWorker
+    from src.ui.worker import BatchWorker, UpdateCheckWorker
 except ImportError:
+    from app import APP_VERSION
     from app.binaries import get_base_dir, subprocess_kwargs
     from app.media_queue import (
         AUDIO_EXTS,
@@ -67,6 +70,7 @@ except ImportError:
         QueueItem,
     )
     from app.pipeline import Stage, check_environment, setup_logging
+    from app.updater import UpdateResult
     from ui.i18n import tr
     from ui.styles import PALETTES, STYLESHEET, build_stylesheet
     from ui.widgets import (
@@ -76,7 +80,7 @@ except ImportError:
         WaveformWidget,
         rounded_pixmap,
     )
-    from ui.worker import BatchWorker
+    from ui.worker import BatchWorker, UpdateCheckWorker
 
 SOCIAL_LINKS = [
     ("github", "link_github", "https://github.com/ahegazy0"),
@@ -419,6 +423,8 @@ class SukoonWindow(QMainWindow):
         self.cpu_threads = int(self._settings.value("cpu_threads", 0))
         self.highpass_hz = int(self._settings.value("highpass_hz", 70))
         self.worker: BatchWorker | None = None
+        self._update_worker: UpdateCheckWorker | None = None
+        self._update_status_key: str = ""
         self._last_source: Path | None = None
         self._last_output: Path | None = None
         self._preview_mode = "cleaned"
@@ -467,6 +473,7 @@ class SukoonWindow(QMainWindow):
         self._apply_language()
         self._refresh_state()
         self._check_env()
+        QTimer.singleShot(1500, lambda: self._start_update_check(manual=False))
 
     def _build_sidebar(self) -> QFrame:
         bar = QFrame()
@@ -951,30 +958,23 @@ class SukoonWindow(QMainWindow):
         self.ab_desc.setWordWrap(True)
         self.ab_desc.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
 
-        self.ab_tech_sep = QFrame()
-        self.ab_tech_sep.setFrameShape(QFrame.HLine)
-        self.ab_tech_sep.setStyleSheet("background-color: #30343A; max-height: 1px;")
-
-        self.ab_tech_title = QLabel()
-        self.ab_tech_title.setStyleSheet("font-size: 14px; font-weight: 600; color: #55C4B0;")
-        self.ab_tech_labels: list[QLabel] = []
-        for _ in range(4):
-            lbl = QLabel()
-            lbl.setObjectName("MutedText")
-            lbl.setWordWrap(True)
-            lbl.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
-            self.ab_tech_labels.append(lbl)
-
         a_lay.addWidget(self.ab_title)
         a_lay.addSpacing(2)
         a_lay.addWidget(self.ab_gen_title)
         a_lay.addWidget(self.ab_desc)
+
+        update_row = QHBoxLayout()
+        update_row.setSpacing(12)
+        self.check_updates_btn = QPushButton()
+        self.check_updates_btn.setCursor(Qt.PointingHandCursor)
+        self.check_updates_btn.clicked.connect(lambda: self._start_update_check(manual=True))
+        self.update_status_lbl = QLabel()
+        self.update_status_lbl.setObjectName("MutedText")
+        self.update_status_lbl.setWordWrap(True)
+        update_row.addWidget(self.check_updates_btn)
+        update_row.addWidget(self.update_status_lbl, stretch=1)
         a_lay.addSpacing(4)
-        a_lay.addWidget(self.ab_tech_sep)
-        a_lay.addSpacing(4)
-        a_lay.addWidget(self.ab_tech_title)
-        for lbl in self.ab_tech_labels:
-            a_lay.addWidget(lbl)
+        a_lay.addLayout(update_row)
 
         # Developer Card (Avatar + Software Engineer + Bio + Social Icon Buttons)
         dev_card = QFrame()
@@ -1038,6 +1038,48 @@ class SukoonWindow(QMainWindow):
         if problems:
             QMessageBox.warning(self, tr(self.lang, "env_error_title"), "\n".join(problems))
 
+    def _start_update_check(self, manual: bool = True) -> None:
+        if self._update_worker and self._update_worker.isRunning():
+            return
+        if manual:
+            self.check_updates_btn.setEnabled(False)
+            self.check_updates_btn.setText(tr(self.lang, "checking_updates"))
+            self._update_status_key = ""
+            self.update_status_lbl.setText("")
+        self._update_worker = UpdateCheckWorker(manual=manual)
+        self._update_worker.result_ready.connect(self._on_update_checked)
+        self._update_worker.start()
+
+    def _on_update_checked(self, result: UpdateResult, manual: bool) -> None:
+        self.check_updates_btn.setEnabled(True)
+        self.check_updates_btn.setText(tr(self.lang, "check_updates"))
+        if result.status == "update_available":
+            self._update_status_key = ""
+            self.update_status_lbl.setText("")
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Information)
+            box.setWindowTitle(tr(self.lang, "update_available_title"))
+            box.setText(
+                tr(
+                    self.lang,
+                    "update_available_msg",
+                    ver=result.latest_version,
+                    cur=APP_VERSION,
+                )
+            )
+            dl_btn = box.addButton(tr(self.lang, "update_download_btn"), QMessageBox.AcceptRole)
+            box.addButton(tr(self.lang, "update_later_btn"), QMessageBox.RejectRole)
+            box.exec()
+            if box.clickedButton() == dl_btn:
+                QDesktopServices.openUrl(QUrl(result.release_url))
+        elif manual:
+            self._update_status_key = (
+                "update_latest_msg" if result.status == "up_to_date" else "update_error_msg"
+            )
+            self.update_status_lbl.setText(
+                tr(self.lang, self._update_status_key, cur=APP_VERSION)
+            )
+
     def _toggle_theme(self) -> None:
         self.theme = "light" if self.theme == "dark" else "dark"
         self._settings.setValue("theme", self.theme)
@@ -1062,7 +1104,6 @@ class SukoonWindow(QMainWindow):
             tr(self.lang, "theme_tooltip_light" if self.theme == "dark" else "theme_tooltip_dark")
         )
         self.ab_gen_title.setStyleSheet(f"font-size: 14px; font-weight: 600; color: {c['accent']};")
-        self.ab_tech_title.setStyleSheet(f"font-size: 14px; font-weight: 600; color: {c['accent']};")
         self.ab_dev_role_lbl.setStyleSheet(f"font-size: 12px; font-weight: 600; color: {c['accent']};")
 
         self.sup_slider.setTheme(self.theme)
@@ -1163,22 +1204,22 @@ class SukoonWindow(QMainWindow):
         self.ab_title.setText(tr(self.lang, "about_title"))
         self.ab_gen_title.setText(tr(self.lang, "about_general_title"))
         self.ab_desc.setText(tr(self.lang, "about_desc"))
-        show_tech = self.lang == "en"
-        self.ab_tech_sep.setVisible(show_tech)
-        self.ab_tech_title.setVisible(show_tech)
-        self.ab_tech_title.setText(tr(self.lang, "about_tech_title"))
-        tech_keys = ("about_tech_pre", "about_tech_ai", "about_tech_media", "about_tech_ui")
-        for lbl, key in zip(self.ab_tech_labels, tech_keys):
-            lbl.setVisible(show_tech)
-            lbl.setText(f"•  {tr(self.lang, key)}")
         self.ab_dev_name_lbl.setText(tr(self.lang, "about_dev_name"))
         self.ab_dev_role_lbl.setText(tr(self.lang, "about_dev_role"))
         self.ab_dev_bio_lbl.setText(tr(self.lang, "about_dev_bio"))
         for btn, label_key in self.social_btns:
             btn.setText(tr(self.lang, label_key))
 
-        ver = tr(self.lang, "footer_version")
-        self.sidebar_ver_lbl.setText(ver)
+        is_checking = bool(self._update_worker and self._update_worker.isRunning())
+        self.check_updates_btn.setText(
+            tr(self.lang, "checking_updates" if is_checking else "check_updates")
+        )
+        if self._update_status_key:
+            self.update_status_lbl.setText(
+                tr(self.lang, self._update_status_key, cur=APP_VERSION)
+            )
+
+        self.sidebar_ver_lbl.setText(f"v{APP_VERSION}")
 
         self._refresh_state()
 
