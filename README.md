@@ -37,6 +37,41 @@ Play the original first, then the cleaned one. Turn your sound on 🔊
 - **Performance modes** (Eco, Balanced, Performance) with an optional CPU thread limit.
 - **English and Arabic** interface with right-to-left support, in dark and light themes.
 
+## Linux Installation
+
+**Option A — AppImage (recommended, works on Ubuntu 22.04+, Debian, Kali, Mint, Fedora, Arch):**
+
+```bash
+chmod +x Sukoon-x86_64.AppImage
+./Sukoon-x86_64.AppImage
+```
+
+**Option B — Portable `.tar.gz`:**
+
+> Extract inside a Linux folder (`~/` or `~/Downloads`), not a Windows NTFS/exFAT drive, so library symlinks stay intact.
+
+```bash
+tar -xzf Sukoon-Linux-x64.tar.gz
+./Sukoon/Sukoon
+```
+
+**If a minimal distro is missing FUSE or Qt/audio runtime libraries:**
+
+- **Ubuntu / Debian / Kali / Linux Mint:**
+  ```bash
+  sudo apt update && sudo apt install -y libxcb-cursor0 libpulse0 libegl1 libva2
+  # For AppImage on Ubuntu 24.04+ (if libfuse2 is missing), run:
+  ./Sukoon-x86_64.AppImage --appimage-extract-and-run
+  ```
+- **Fedora:**
+  ```bash
+  sudo dnf install -y fuse fuse-libs xcb-util-cursor pulseaudio-libs mesa-libEGL libva
+  ```
+- **Arch / Manjaro / EndeavourOS:**
+  ```bash
+  sudo pacman -S --needed fuse2 xcb-util-cursor libpulse libegl libva
+  ```
+
 ## Supported formats
 
 | Type  | Formats |
