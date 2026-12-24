@@ -597,7 +597,7 @@ html[dir="rtl"] .drawn-arrow {
 }
 
 .ar-blessing {
-  display: none;
+  display: block;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -616,10 +616,6 @@ html[dir="rtl"] .drawn-arrow {
   font-size: 20px;
   font-weight: 700;
   color: var(--accent);
-}
-
-html[lang="ar"] .ar-blessing {
-  display: block;
 }
 
 .dev-role {

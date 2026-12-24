@@ -307,7 +307,7 @@ function initABPlayers() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const initialTheme = getSaved("sukoon_theme", "dark");
-  const initialLang = getSaved("sukoon_lang", "en");
+  const initialLang = getSaved("sukoon_lang", "ar");
 
   applyTheme(initialTheme);
   applyLang(initialLang);
