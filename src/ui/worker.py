@@ -9,10 +9,12 @@ try:
     from src.app.binaries import ProcessingCancelled
     from src.app.media_queue import QueueItem
     from src.app.pipeline import process_file
+    from src.app.updater import check_for_updates
 except ImportError:
     from app.binaries import ProcessingCancelled
     from app.media_queue import QueueItem
     from app.pipeline import process_file
+    from app.updater import check_for_updates
 
 
 class BatchWorker(QThread):
@@ -74,3 +76,14 @@ class BatchWorker(QThread):
                 self.item_failed.emit(item.id, str(exc))
 
         self.batch_finished.emit(done, failed, self._cancel_event.is_set())
+
+
+class UpdateCheckWorker(QThread):
+    result_ready = Signal(object, bool)
+
+    def __init__(self, manual: bool = True) -> None:
+        super().__init__()
+        self.manual = manual
+
+    def run(self) -> None:
+        self.result_ready.emit(check_for_updates(), self.manual)
