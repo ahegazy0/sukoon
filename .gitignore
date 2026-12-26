@@ -16,7 +16,6 @@ lib/*
 # Build/setup artifacts (keep docs/MACOS_BUILD.md)
 docs/WINDOWS_BUILD.md
 docs/LINUX_BUILD.md
-installer.iss
 Sukoon.spec
 Sukoon-source.zip
 
