@@ -160,7 +160,7 @@ jobs:
             if (Test-Path "$langDir\Unofficial\Arabic.isl") {
               Copy-Item "$langDir\Unofficial\Arabic.isl" "$langDir\Arabic.isl"
             } else {
-              Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Arabic.isl" -OutFile "$langDir\Arabic.isl"
+              Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Arabic.isl" -OutFile "$langDir\Arabic.isl"
             }
           }
           foreach ($f in @("installer.iss", "LICENSE", "THIRD_PARTY_NOTICES.txt", "assets\icon.ico", "dist\Sukoon\Sukoon.exe", "$langDir\Default.isl", "$langDir\Arabic.isl")) {
