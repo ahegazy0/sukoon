@@ -2,7 +2,7 @@
 ; Build dist\Sukoon\ with PyInstaller first, then right-click -> Compile (or run iscc installer.iss).
 
 #define MyAppName "Sukoon"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Abdulrahman Hegazy"
 #define MyAppURL "https://github.com/ahegazy0"
 #define MyAppExeName "Sukoon.exe"

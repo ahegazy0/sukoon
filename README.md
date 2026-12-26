@@ -2,7 +2,7 @@
 
 Free desktop app that removes noise from audio and video files. It runs on your CPU, works offline, and your files never leave your device.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64%20(.exe)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Setup-1.0.0-x64.exe) [![Download Linux AppImage](https://img.shields.io/badge/Download-Linux%20x64%20(.AppImage)-2EA44F?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-x86_64.AppImage) [![Download Linux tar.gz](https://img.shields.io/badge/Download-Linux%20x64%20(.tar.gz)-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Linux-x64.tar.gz)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64%20(.exe)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Setup-1.0.1-x64.exe) [![Download Linux AppImage](https://img.shields.io/badge/Download-Linux%20x64%20(.AppImage)-2EA44F?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-x86_64.AppImage) [![Download Linux tar.gz](https://img.shields.io/badge/Download-Linux%20x64%20(.tar.gz)-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/ahegazy0/sukoon/releases/latest/download/Sukoon-Linux-x64.tar.gz)
 
 [![License](https://img.shields.io/badge/license-GPL--3.0-0F766E?style=flat-square)](LICENSE) [![Website](https://img.shields.io/badge/website-visit-0F766E?style=flat-square&logo=github)](https://ahegazy0.github.io/sukoon/)
 
