@@ -181,54 +181,8 @@ jobs:
             dist/Sukoon-Setup-*.exe
             dist/Sukoon-Windows-x64.zip
 
-  build-macos:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Set up Python and dependencies
-        run: |
-          uv python install 3.12
-          uv sync --python 3.12
-
-      - name: Download macOS arm64 binaries (deep-filter & ffmpeg)
-        run: |
-          mkdir -p lib/mac-arm64
-          curl -fSL "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-apple-darwin" -o lib/mac-arm64/deep-filter
-          curl -fSL "https://ffmpeg.martin-riedl.de/redirect/latest/macos/arm64/release/ffmpeg.zip" -o /tmp/ffmpeg-mac.zip
-          unzip -oq /tmp/ffmpeg-mac.zip -d /tmp/ffmpeg-mac
-          find /tmp/ffmpeg-mac -type f -name ffmpeg -exec mv {} lib/mac-arm64/ffmpeg \;
-          chmod +x lib/mac-arm64/deep-filter lib/mac-arm64/ffmpeg
-
-      - name: Build .app bundle with PyInstaller
-        run: |
-          uv run pyinstaller \
-            --noconfirm \
-            --clean \
-            --windowed \
-            --name Sukoon \
-            --icon assets/icon.png \
-            --add-data "assets:assets" \
-            --add-data "lib/mac-arm64:lib/mac-arm64" \
-            --add-data "LICENSE:." \
-            --add-data "THIRD_PARTY_NOTICES.txt:." \
-            src/ui/main.py
-
-      - name: Package .dmg
-        run: |
-          hdiutil create -volname "Sukoon" -srcfolder dist/Sukoon.app -ov -format UDZO dist/Sukoon-macOS-arm64.dmg
-
-      - name: Upload macOS artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: Sukoon-macOS-arm64
-          path: dist/Sukoon-macOS-arm64.dmg
-
   draft-release:
-    needs: [build-linux, build-windows, build-macos]
+    needs: [build-linux, build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
