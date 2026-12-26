@@ -1,0 +1,234 @@
+name: Build Sukoon Releases
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            binutils libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 \
+            libfontconfig1 libglib2.0-0 libva2 libva-drm2 libpulse0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-render-util0 libxcb-shape0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12
+
+      - name: Download Linux binaries (deep-filter & ffmpeg)
+        run: |
+          mkdir -p lib/linux
+          curl -fSL "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl" -o lib/linux/deep-filter
+          curl -fSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" -o /tmp/ffmpeg.tar.xz
+          tar -xf /tmp/ffmpeg.tar.xz -C /tmp
+          find /tmp/ffmpeg-master-latest-linux64-gpl -type f -name ffmpeg -exec cp {} lib/linux/ffmpeg \;
+          chmod +x lib/linux/deep-filter lib/linux/ffmpeg
+
+      - name: Build with PyInstaller
+        run: |
+          uv run pyinstaller \
+            --noconfirm \
+            --clean \
+            --windowed \
+            --name Sukoon \
+            --icon assets/icon.png \
+            --add-data "assets:assets" \
+            --add-data "lib/linux:lib/linux" \
+            --add-data "LICENSE:." \
+            --add-data "THIRD_PARTY_NOTICES.txt:." \
+            src/ui/main.py
+          chmod +x dist/Sukoon/Sukoon dist/Sukoon/_internal/lib/linux/deep-filter dist/Sukoon/_internal/lib/linux/ffmpeg
+
+      - name: Smoke test Linux binary
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 3s ./dist/Sukoon/Sukoon
+          rc=$?
+          set -e
+          test "$rc" -eq 124
+
+      - name: Package tar.gz archive
+        run: tar -C dist -czf dist/Sukoon-Linux-x64.tar.gz Sukoon
+
+      - name: Build AppImage with update info & zsync
+        run: |
+          rm -rf /tmp/Sukoon.AppDir
+          mkdir -p /tmp/Sukoon.AppDir/usr/bin /tmp/Sukoon.AppDir/usr/share/doc/sukoon
+          cp -a dist/Sukoon/. /tmp/Sukoon.AppDir/usr/bin/
+          cp assets/icon.png /tmp/Sukoon.AppDir/sukoon.png
+          cp assets/icon.png /tmp/Sukoon.AppDir/.DirIcon
+          cp LICENSE THIRD_PARTY_NOTICES.txt /tmp/Sukoon.AppDir/usr/share/doc/sukoon/
+          cat <<'EOF' > /tmp/Sukoon.AppDir/AppRun
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/Sukoon" "$@"
+          EOF
+          chmod +x /tmp/Sukoon.AppDir/AppRun
+          cat <<'EOF' > /tmp/Sukoon.AppDir/sukoon.desktop
+          [Desktop Entry]
+          Type=Application
+          Name=Sukoon
+          Comment=Offline AI audio & video noise reduction
+          Exec=Sukoon
+          Icon=sukoon
+          Categories=AudioVideo;Audio;
+          Terminal=false
+          EOF
+          curl -fSL "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" -o /tmp/appimagetool
+          chmod +x /tmp/appimagetool
+          ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run \
+            -u "gh-releases-zsync|ahegazy0|sukoon|latest|Sukoon-*x86_64.AppImage.zsync" \
+            /tmp/Sukoon.AppDir dist/Sukoon-x86_64.AppImage
+          chmod +x dist/Sukoon-x86_64.AppImage
+          test -f dist/Sukoon-x86_64.AppImage.zsync
+
+      - name: Smoke test AppImage
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 3s ./dist/Sukoon-x86_64.AppImage --appimage-extract-and-run
+          rc=$?
+          set -e
+          test "$rc" -eq 124
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sukoon-Linux-x64
+          path: |
+            dist/Sukoon-Linux-x64.tar.gz
+            dist/Sukoon-x86_64.AppImage
+            dist/Sukoon-x86_64.AppImage.zsync
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12
+
+      - name: Download Windows binaries (deep-filter & ffmpeg)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path lib/win | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-pc-windows-msvc.exe" -OutFile "lib/win/deep-filter.exe"
+          Invoke-WebRequest -Uri "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" -OutFile "$env:TEMP\ffmpeg.zip"
+          Expand-Archive -Path "$env:TEMP\ffmpeg.zip" -DestinationPath "$env:TEMP\ffmpeg" -Force
+          $ff = Get-ChildItem -Path "$env:TEMP\ffmpeg" -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
+          Copy-Item $ff.FullName "lib/win/ffmpeg.exe" -Force
+
+      - name: Build with PyInstaller
+        run: |
+          uv run pyinstaller `
+            --noconfirm `
+            --clean `
+            --windowed `
+            --name Sukoon `
+            --icon assets/icon.ico `
+            --add-data "assets;assets" `
+            --add-data "lib/win;lib/win" `
+            --add-data "LICENSE;." `
+            --add-data "THIRD_PARTY_NOTICES.txt;." `
+            src/ui/main.py
+
+      - name: Build Windows Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+      - name: Package portable Windows zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\Sukoon -DestinationPath dist\Sukoon-Windows-x64.zip -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sukoon-Windows-x64
+          path: |
+            dist/Sukoon-Setup-*.exe
+            dist/Sukoon-Windows-x64.zip
+
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12
+
+      - name: Download macOS arm64 binaries (deep-filter & ffmpeg)
+        run: |
+          mkdir -p lib/mac-arm64
+          curl -fSL "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-apple-darwin" -o lib/mac-arm64/deep-filter
+          curl -fSL "https://ffmpeg.martin-riedl.de/redirect/latest/macos/arm64/release/ffmpeg.zip" -o /tmp/ffmpeg-mac.zip
+          unzip -oq /tmp/ffmpeg-mac.zip -d /tmp/ffmpeg-mac
+          find /tmp/ffmpeg-mac -type f -name ffmpeg -exec mv {} lib/mac-arm64/ffmpeg \;
+          chmod +x lib/mac-arm64/deep-filter lib/mac-arm64/ffmpeg
+
+      - name: Build .app bundle with PyInstaller
+        run: |
+          uv run pyinstaller \
+            --noconfirm \
+            --clean \
+            --windowed \
+            --name Sukoon \
+            --icon assets/icon.png \
+            --add-data "assets:assets" \
+            --add-data "lib/mac-arm64:lib/mac-arm64" \
+            --add-data "LICENSE:." \
+            --add-data "THIRD_PARTY_NOTICES.txt:." \
+            src/ui/main.py
+
+      - name: Package .dmg
+        run: |
+          hdiutil create -volname "Sukoon" -srcfolder dist/Sukoon.app -ov -format UDZO dist/Sukoon-macOS-arm64.dmg
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sukoon-macOS-arm64
+          path: dist/Sukoon-macOS-arm64.dmg
+
+  draft-release:
+    needs: [build-linux, build-windows, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: artifacts/*
