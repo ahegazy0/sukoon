@@ -90,10 +90,11 @@ jobs:
           EOF
           curl -fSL "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" -o /tmp/appimagetool
           chmod +x /tmp/appimagetool
-          ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run \
+          (cd dist && ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run \
             -u "gh-releases-zsync|ahegazy0|sukoon|latest|Sukoon-*x86_64.AppImage.zsync" \
-            /tmp/Sukoon.AppDir dist/Sukoon-x86_64.AppImage
+            /tmp/Sukoon.AppDir Sukoon-x86_64.AppImage)
           chmod +x dist/Sukoon-x86_64.AppImage
+          ls -lh dist/
           test -f dist/Sukoon-x86_64.AppImage.zsync
 
       - name: Smoke test AppImage
@@ -153,7 +154,16 @@ jobs:
       - name: Build Windows Installer (Inno Setup)
         shell: pwsh
         run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          $langDir = "C:\Program Files (x86)\Inno Setup 6\Languages"
+          if (-not (Test-Path "$langDir\Arabic.isl")) {
+            if (Test-Path "$langDir\Unofficial\Arabic.isl") {
+              Copy-Item "$langDir\Unofficial\Arabic.isl" "$langDir\Arabic.isl"
+            } else {
+              Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Arabic.isl" -OutFile "$langDir\Arabic.isl"
+            }
+          }
+          & $iscc installer.iss
 
       - name: Package portable Windows zip
         shell: pwsh
