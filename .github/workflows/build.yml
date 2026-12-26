@@ -163,7 +163,10 @@ jobs:
               Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Arabic.isl" -OutFile "$langDir\Arabic.isl"
             }
           }
-          & $iscc installer.iss
+          foreach ($f in @("installer.iss", "LICENSE", "THIRD_PARTY_NOTICES.txt", "assets\icon.ico", "dist\Sukoon\Sukoon.exe", "$langDir\Default.isl", "$langDir\Arabic.isl")) {
+            Write-Host "$f => $(Test-Path $f)"
+          }
+          & $iscc "$PWD\installer.iss"
 
       - name: Package portable Windows zip
         shell: pwsh
