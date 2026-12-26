@@ -96,6 +96,8 @@ To build the app for macOS, see [docs/MACOS_BUILD.md](docs/MACOS_BUILD.md).
 
 ## License
 
+Copyright (C) 2026 Abdulrahman Hegazy, licensed GPL-3.0-or-later.
+
 Sukoon is released under the [GNU General Public License v3.0](LICENSE). Licenses for third-party components are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ## ☕ Support Sukoon

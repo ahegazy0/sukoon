@@ -8,8 +8,7 @@ Sukoon bundles or depends on the following open-source components:
 
 2. FFmpeg (bundled static executable)
    - Source: https://ffmpeg.org/
-   - License: GPL-2.0 / GPL-3.0+ (when built with --enable-gpl, e.g., libx264/libx265)
-     or LGPL-2.1+ (when built without GPL components).
+   - License: GPL-3.0 (built with --enable-gpl --enable-version3).
    - Codec Patent Notice: H.264 and AAC technologies may be subject to third-party
      patents depending on jurisdiction and commercial distribution.
 
